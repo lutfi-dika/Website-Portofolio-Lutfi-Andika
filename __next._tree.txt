@@ -1,0 +1,3 @@
+:HL["/Website-Portofolio-Lutfi-Andika/_next/static/chunks/165f9bf8a5b5497c.css","style"]
+:HL["/Website-Portofolio-Lutfi-Andika/_next/static/chunks/bf9aec6e3cac5cca.css","style"]
+0:{"buildId":"1e6EWhbxfZwYDbIkvl-XB","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
