@@ -1,0 +1,98 @@
+.skills-wrapper {
+  background: #0a0a0a;
+  padding: 40px 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Each row container */
+.running-row {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* Masking gradients */
+.mask-left,
+.mask-right {
+  position: absolute;
+  top: 0;
+  width: 140px;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.mask-left {
+  left: 0;
+  background: linear-gradient(to right, #0a0a0a 75%, transparent);
+}
+
+.mask-right {
+  right: 0;
+  background: linear-gradient(to left, #0a0a0a 75%, transparent);
+}
+
+/* Track */
+.run-track {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* LEFT → RIGHT */
+.left-to-right {
+  animation: runLeftRight 18s linear infinite;
+}
+
+@keyframes runLeftRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* RIGHT → LEFT */
+.right-to-left {
+  animation: runRightLeft 18s linear infinite;
+}
+
+@keyframes runRightLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Logo styling */
+.skill-item img {
+  height: 60px;
+  width: 60px;
+  filter: brightness(0.9);
+  transition: 0.3s ease;
+}
+
+.skill-item img:hover {
+  transform: scale(1.2);
+  filter: brightness(1.2);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .skill-item img {
+    height: 45px;
+    width: 45px;
+  }
+  .mask-left,
+  .mask-right {
+    width: 90px;
+  }
+}

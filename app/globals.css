@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: linear-gradient(
+    to right,
+    #000000,
+    #808080
+  ); /* perbaiki :: menjadi : */
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-geist-sans: "Arial", Helvetica, sans-serif;
+  --font-geist-mono: "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: linear-gradient(to right, #0a0a0a, #1a1a1a);
     --foreground: #ededed;
   }
+}
+
+html{
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans);
+  margin: 0;
+  height: 100vh;
+  scroll-behavior: smooth;
+  /* overflow: hidden; */
+}
+
+/* Floating slow bounce */
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 4s infinite;
+}
+
+/* Pulsing shapes */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.animate-pulse {
+  animation: pulse 3s infinite;
+}
+
+/* ========================================================================= */
+/* --- BACKGROUND GRID 3D FUTURISTIK --- */
+/* ========================================================================= */
+.grid-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200vw;
+  height: 200vh;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(65deg) rotateZ(0deg);
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+  animation: moveGrid 12s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.1));
+}
+
+@keyframes moveGrid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 1200px;
+  }
+}
+
+
+
+/* Running text animation */
+@keyframes running {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-running {
+  animation: running 12s linear infinite;
 }
